@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Sacramento&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Quicksand',sans-serif;text-align:center;color:#8a4b5c}
+.page{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+.page.active{display:flex}
+#page1,#page3{background-color:#FEF9C8;background-image:radial-gradient(circle,#F4B8C1 9px,transparent 10px),radial-gradient(circle,#F4B8C1 9px,transparent 10px);background-size:72px 64px;background-position:0 0,36px 32px}
+#page2,#page4{background-color:#FEF9C8;background-image:radial-gradient(circle,#F4B8C1 10px,transparent 11px),radial-gradient(circle,#F4B8C1 10px,transparent 11px);background-size:76px 68px;background-position:0 0,38px 34px}
+.card{background:rgba(255,255,255,.92);width:100%;max-width:480px;padding:45px 28px;border-radius:28px;border:3px dashed #F7CBD4;box-shadow:0 10px 25px rgba(138,75,92,.18)}
+h1{font-family:'Anton',sans-serif;font-size:38px;letter-spacing:2px;text-transform:uppercase;color:#6d3547;margin:0 0 28px;line-height:1.25}
+.new-year{font-size:58px;line-height:1.1;margin:18px 0}
+p{font-size:17px;margin:0}
+input{width:90%;padding:15px;border:2px solid #FFEDA8;border-radius:50px;font-family:'Quicksand',sans-serif;font-size:16px;text-align:center;outline:none}
+button{background:#F7CBD4;color:#6d3547;border:2px solid #FFEDA8;padding:14px 38px;border-radius:50px;font-family:'Quicksand',sans-serif;font-size:17px;font-weight:bold;cursor:pointer;margin-top:20px}
+#error{color:#c9184a;min-height:22px;margin:15px 0 0}
+.reel-wrap{width:100%;max-width:420px}
+.reel{height:68vh;overflow:hidden;background:#2b211f;border-radius:14px;padding:0 34px;position:relative;box-shadow:0 15px 35px rgba(0,0,0,.35)}
+.reel:before,.reel:after{content:"";position:absolute;top:0;bottom:0;width:20px;background-image:radial-gradient(circle,#FEF9C8 6px,transparent 7px);background-size:20px 38px;background-repeat:repeat-y;z-index:2}
+.reel:before{left:7px}
+.reel:after{right:7px}
+.film{animation:scrollReel 28s linear infinite;padding-top:18px}
+.reel:active .film{animation-play-state:paused}
+@keyframes scrollReel{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.frame{margin-bottom:22px}
+.frame img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:6px;filter:sepia(.45) contrast(1.05) brightness(.95);background:#4a3a36}
+.letter{text-align:left;line-height:1.8}
+.letter h1{text-align:center}
+.letter .sign{font-family:'Sacramento',cursive;font-size:38px;text-align:right;color:#6d3547;margin-top:20px}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: LOCK -->
+<section class="page active" id="page1">
+  <div class="card">
+    <h1>Could you open this for me?</h1>
+    <input id="pass" type="password" placeholder="Password"><br>
+    <button onclick="unlock()">Open</button>
+    <p id="error"></p>
+  </div>
+</section>
+
+<!-- PAGE 2: TITLE -->
+<section class="page" id="page2">
+  <div class="card">
+    <p>2026 → 2027</p>
+    <h1 class="new-year">Happy<br>New Year 2027</h1>
+    <p>Another year, same favourite person.</p>
+    <button onclick="go(3)">Our 2026 together</button>
+  </div>
+</section>
+
+<!-- PAGE 3: GALLERY -->
+<section class="page" id="page3">
+  <div class="reel-wrap">
+    <h1>Our 2026 Together</h1>
+    <div class="reel">
+      <div class="film">
+        <div class="frame"><img src="https://i.ibb.co/MDdChr0R/Snapchat-1720967447.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/WNK8nr4t/Snapchat-1310684238.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/G4MXqpPq/WA-1798653213010.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/DDp1nLm8/WA-1798653199587.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/fzByt3zP/WA-1798653188376.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/NgNFNWzC/Snapchat-1105849787.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/Y7jLKZCs/Snapchat-1312597008.jpg"></div>
+
+        <div class="frame"><img src="https://i.ibb.co/MDdChr0R/Snapchat-1720967447.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/WNK8nr4t/Snapchat-1310684238.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/G4MXqpPq/WA-1798653213010.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/DDp1nLm8/WA-1798653199587.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/fzByt3zP/WA-1798653188376.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/NgNFNWzC/Snapchat-1105849787.jpg"></div>
+        <div class="frame"><img src="https://i.ibb.co/Y7jLKZCs/Snapchat-1312597008.jpg"></div>
+      </div>
+    </div>
+    <button onclick="go(2)">Back</button>
+    <button onclick="go(4)">Next</button>
+  </div>
+</section>
+
+<!-- PAGE 4: LETTER -->
+<section class="page" id="page4">
+  <div class="card letter">
+    <h1>leter for you </h1>
+    <p>Heyyy, Deekshii!
+
+2026 is officially coming to an end, but my love for you is never going to end. 
+
+Stepping into 2027 feels sooo refreshing, and the best part is that I'm stepping into it with YOU! You are the most important part of my life. No matter what happens, I'll always stay by your side, and I want you to stay by mine, too.
+
+I'll kiss you through your rough patches, hug you when you're sad, and take care of you when you're sick. I don't want misunderstandings to ever come between us or break us apart.
+
+I hope 2027 brings us endless joy, lots of trust, happiness, and countless beautiful moments together.
+
+I want you to study well, make sure you eat well, get me some hot abs and biceps (hehe), and, most importantly, keep growing. Grow into a mature man who knows how to make the right choices in life.
+
+I believe in you, kanna. 
+
+You can achieve anything you set your mind to, and I'll always be cheering you on.
+
+I love you!
+
+    <p class="sign">Forever yours , chitti .</p>
+    <div style="text-align:center"><button onclick="go(3)">Back</button></div>
+  </div>
+</section>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('page'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+function unlock(){
+  if(document.getElementById('pass').value==='2027'){go(2)}
+  else{document.getElementById('error').innerText='Wrong code, try again'}
+}
+</script>
+</body>
+</html>
